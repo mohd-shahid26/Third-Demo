@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family:Verdana, Geneva, Tahoma, sans-serif
+        }
+        body{
+            height: 100vh;
+            background-color: rgb(11, 11, 89);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            li{
+                list-style-type: none;
+            }
+        }
+        .container{
+            padding: 1rem 1rem;
+            background-color: rgba(210, 208, 244, 0.335);
+            border-radius: 0.5rem;
+            width: 35%;
+        }
+        h1{
+            padding: 0.6rem 0;
+            border-bottom: 0.1rem solid black;
+            color: #d3dcea;
+        }
+        h3{
+            padding: 0.6rem 0;
+            padding-top: 1rem;
+            color: #d3dcea;
+        }
+        li{
+            padding: 0.4rem 0.3rem;
+            border: 0.1rem solid #000000;
+            margin-bottom: 1rem;
+            border-radius: 0.4rem;
+            cursor: pointer;
+            background-color: #ebf3fe;
+            transition: background 0.2s;
+        }
+        li:hover{
+            background-color: rgb(17, 24, 100);
+            color: #fff;
+        }
+        button{
+            display: block;
+            padding: 0.4rem 2.5rem;
+            color: #000000;
+            background-color: rgb(200, 200, 220);
+            border-radius: 0.3rem;
+            border: none;
+            margin: 1.5rem auto;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        #nxt{
+            background-color: rgb(20, 20, 114);
+            color: #fff;
+        }
+        #nxt:hover{
+            background-color: rgb(255, 255, 255);
+            color: #111566;
+        }
+        button:hover:not([disabled]){
+            background-color: #201272;
+            color: #fff;
+        }
+        .btn:disabled{
+            cursor: no-drop;
+        }
+        .btn{
+            width: 100%;
+            text-align: start;
+            padding: 0.5rem 0.4rem;
+            margin-bottom: 1rem;
+            border-radius: 0.3rem;
+            border: none;
+            cursor: pointer;
+        }
+        .back-green{
+            background-color: #0ad54e;
+        }
+        .back-red{
+            background-color: rgb(255, 42, 0);
+        }
+        .display-none{
+            display: none;
+        }
+
+        @media (width<=976px) {
+            .container{
+                width: 45%;
+            }
+        }
+        @media (width<=799px) {
+            .container{
+                width: 55%;
+            }
+        }
+        @media (width<=666px) {
+            .container{
+                width: 65%;
+            }
+        }
+        @media (width<=589px) {
+            .container{
+                width: 70%;
+            }
+            h1{
+                font-size: 1.5rem;
+            }
+            h3{
+                font-size: 1rem;
+            }
+            button{
+                font-size: 1rem;
+                margin-top: 0.5rem;
+            }
+        }
+        @media (width<=447px) {
+            .container{
+                width: 90%;
+            }
+        }
+        @media (width<=342px) {
+            h1{
+                font-size: 1.2rem;
+            }
+            h3,button{
+                font-size: 0.8rem;
+            }
+        }
+        @media (width<=247px) {
+            h1{
+                font-size: 0.9rem;
+            }
+            h3,button{
+                font-size: 0.5rem;
+            }
+            button{
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Simple Quiz</h1>
+        <h3 class="questions">Which is the largest desert in the world</h3>
+        <div class="btn-classes">
+            <button class="btn">answer1</button>
+            <button class="btn">answer2</button>
+            <button class="btn">answer3</button>
+            <button class="btn">answer4</button>
+        </div>
+        <button class="display-none" id="nxt">next</button>
+    </div>
+    <script>
+        let arrQues = [{question: "Which is the largest desert in the world",
+            answer:[{text: "Kalahari", correct: false},
+                    {text: "Gobi", correct: false},
+                    {text: "Sahara", correct: false},
+                    {text: "Antarctica", correct: true},
+            ],
+        },{
+        question: "How many centuries Virat Kolhi on odi",
+            answer:[{text: "45", correct: false},
+                    {text: "49", correct: false},
+                    {text: "51", correct: false},
+                    {text: "52", correct: true},
+            ],
+        },{
+        question: "Who is the 'GOAT' in international cricket",
+            answer:[{text: "Steve Smith", correct: false},
+                    {text: "Virat Kolhi", correct: true},
+                    {text: "Joe Root", correct: false},
+                    {text: "Kane Williamson", correct: false},
+            ],
+        },{
+        question: "How may time john cena win wwe title ",
+            answer:[{text: "15", correct: false},
+                    {text: "16", correct: false},
+                    {text: "13", correct: false},
+                    {text: "18", correct: true},
+            ],
+        },{
+        question: "Which is the largest country in the world",
+            answer:[{text: "India", correct: false},
+                    {text: "Russia", correct: true},
+                    {text: "China", correct: false},
+                    {text: "Sri Lanka", correct: false},
+            ],
+    },];
+       
+        let ques = document.querySelector(".questions");
+        let btns = document.querySelectorAll(".btn");
+        let nxtBtn = document.querySelector("#nxt");
+        let btnClass = document.querySelector(".btn-classes"); 
+
+        let ind = 0;
+        let score = 0;
+
+        function startQuiz(){
+            ind = 0;
+            score = 0
+            updateQuiz();
+        }
+        
+        function updateQuiz(){
+            if(ind === arrQues.length){
+                startQuiz();
+            }
+            ques.textContent =`${ind+1}. `+arrQues[ind].question;
+            btnClass.innerHTML = "";
+            for(let i=0; i<4; i++){
+                let button = document.createElement("button");
+                button.classList.add("btn");
+                button.textContent = arrQues[ind].answer[i].text;
+                btns[i].textContent = arrQues[ind].answer[i].text;
+                btnClass.append(button);
+            }
+            quizFunction();
+        }
+    
+        function disableFunction(){
+        document.querySelectorAll(".btn").forEach(btn =>{
+            btn.disabled = true;
+        })
+    }
+        
+    nxtBtn.addEventListener("click",function(){
+        ind++;
+            
+        ques.textContent = "";
+        if(ind === arrQues.length+1){
+            startQuiz();
+        }
+        if(ind === arrQues.length){
+            ques.textContent = `Your score is: ${score} out of: ${arrQues.length}`;
+            nxtBtn.textContent = "Play again";
+            btnClass.innerHTML = "";
+            nxtBtn.classList.remove("display-none");
+        }else{
+            updateQuiz();
+            nxtBtn.classList.add("display-none");
+        }
+    })
+    window.addEventListener("load",function(){
+        ind = 0;
+        score = 0;
+        updateQuiz();
+    })
+     
+    function quizFunction(){
+        document.querySelectorAll(".btn").forEach(btn =>{
+            btn.addEventListener("click",function(){
+                if(nxtBtn.classList.contains("display-none")){
+                    nxtBtn.classList.remove("display-none");
+                }
+                flag = false;
+                for(let i=0; i<4; i++){
+                    if(arrQues[ind].answer[i].text === btn.textContent && arrQues[ind].answer[i].correct === true){
+                        btn.classList.add("back-green");
+                        disableFunction();
+                        score++;
+                        flag = true;
+                    }
+                }
+                if(flag === false){
+                    btn.classList.add("back-red");
+                    document.querySelectorAll(".btn").forEach((btn2,i)=>{
+                        if(btn2.textContent === arrQues[ind].answer[i].text && arrQues[ind].answer[i].correct === true){
+                            btn2.classList.add("back-green");
+                            
+                        }
+                    })
+                    disableFunction();
+                }
+                
+            })
+        })
+    }
+
+        
+       
+    </script>
+</body>
+</html>
